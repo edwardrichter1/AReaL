@@ -11,6 +11,7 @@ from .cpu import CpuPlatform
 from .cuda import CudaPlatform
 from .npu import NPUPlatform
 from .platform import Platform
+from .rocm import RocmPlatform
 from .unknown import UnknownPlatform
 
 logger = logging.getLogger("PlatformInit")
@@ -32,6 +33,9 @@ def _init_platform() -> Platform:
     if torch.cuda.is_available():
         device_name = torch.cuda.get_device_name().upper()
         logger.info(f"Detected CUDA device: {device_name}")
+        if torch.version.hip is not None:
+            logger.info("Initializing ROCm platform (AMD).")
+            return RocmPlatform()
         if "NVIDIA" in device_name:
             logger.info("Initializing CUDA platform (NVIDIA).")
             return CudaPlatform()

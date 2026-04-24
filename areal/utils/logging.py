@@ -95,6 +95,7 @@ LOGGER_COLORS_EXACT = {
     "Platform": "light_cyan",
     "PlatformInit": "light_cyan",
     "CUDAPlatform": "light_cyan",
+    "ROCMPlatform": "light_cyan",
     "NPUPlatform": "light_cyan",
     "UnknownPlatform": "light_cyan",
     # OpenAI - purple

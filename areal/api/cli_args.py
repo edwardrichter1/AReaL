@@ -1631,7 +1631,6 @@ class vLLMConfig:
     max_num_seqs: int = 256
     # kv_cache_type: str = "auto"
     block_size: int = 16
-    swap_space: int = 4
     cpu_offload_gb: float = 0
     disable_sliding_window: bool = True
     max_model_len: int | None = 32768

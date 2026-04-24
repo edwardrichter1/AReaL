@@ -85,6 +85,21 @@ def _get_device_count_safely() -> int | None:
                 ]
                 if devices:
                     return len(devices)
+        # AMD GPUs are not exposed as /dev/<prefix><N>. Count KFD topology nodes
+        # whose gpu_id is non-zero (zero marks CPU nodes).
+        kfd_nodes_dir = "/sys/class/kfd/kfd/topology/nodes"
+        if os.path.isdir(kfd_nodes_dir):
+            count = 0
+            for node in os.listdir(kfd_nodes_dir):
+                gpu_id_path = os.path.join(kfd_nodes_dir, node, "gpu_id")
+                try:
+                    with open(gpu_id_path) as f:
+                        if f.read().strip() not in ("", "0"):
+                            count += 1
+                except OSError:
+                    continue
+            if count:
+                return count
     except (OSError, ValueError):
         return None
 
